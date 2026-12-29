@@ -1,0 +1,16 @@
+C 0x1126 no era la del chip de video
+C 0x11fd cuatro bytes por dibujo
+C 0x126e el ancho, por dos
+C 0x126f por cuatro
+C 0x1270 ocho puntos por byte
+C 0x1399 las filas, por dos
+C 0x139a por cuatro
+C 0x139b ocho rayas por fila
+C 0x1bf9 dos bytes por figura
+C 0x2aa0 tres bytes por paso
+C 0xa04a el tono sube
+C 0xa2ac ya esta en la voz que toca
+C 0xa332 dos bytes por palabra
+C 0xae17 un ret, si era POFAVO
+C 0xae19 en la rutina que quita energia: ya no hay manera de perderla
+C 0xae1c con acarreo: la clave vale

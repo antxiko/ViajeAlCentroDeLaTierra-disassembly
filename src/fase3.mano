@@ -1,0 +1,248 @@
+# Viaje al Centro de la Tierra, fase3: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x1060 empieza -
+L 0x1063 sube_la_ventana 112 lineas; con el temblor, algo mas arriba o mas abajo
+L 0x10A8 sube_por_columnas Ocho lineas cada vez
+L 0x10EC pon_los_colores La primera vez, amarillo oscuro
+L 0x1110 pon_la_interrupcion Un jp a la nuestra en 0x0038
+L 0x1121 interrupcion Guarda los registros, la ventana, el sonido y el registro 1
+L 0x115E monta_el_fondo Siete piezas de ancho y cuatro de alto
+L 0x11FA pinta_una_pieza La A, con mascara; con el bit 7, girada
+L 0x121B pinta_del_derecho -
+L 0x1252 pinta_girada Con la tabla de bytes girados
+L 0x12A3 recorta_por_arriba -
+L 0x12BC linea_del_bufer HL, el byte de la linea B y la columna C
+L 0x12D1 lee_los_numeros Teclas 1, 2 y 3
+L 0x12E4 lee_la_n -
+L 0x12EF lee_el_mando E: derecha, izquierda, abajo, arriba y fuego
+L 0x12F9 lee_el_teclado Las cinco, y la pausa
+L 0x1301 una_del_mando Bit a bit
+L 0x1323 mira_una_tecla Z si esta pulsada
+L 0x132E lee_la_palanca E, igual que el teclado
+L 0x1362 espera_una_tecla Cualquiera
+L 0x1368 espera_a_que_sueltes Todas
+L 0x136E lee_una_fila La fila A del teclado
+L 0x137D hay_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x1392 ensenia_un_dibujo E filas de D casillas, a la VRAM
+L 0x13B8 linea_siguiente_en_la_vram Al acabar una casilla pasa a la de al lado
+L 0x13C6 casilla_a_vram De B y C a HL
+L 0x13DF colores_de_un_dibujo Los del Spectrum, pasados a los del MSX
+L 0x1412 prepara_la_pantalla Registros, puntos, colores y casillas
+L 0x1423 pon_los_registros Los ocho del VDP
+L 0x143E borra_los_puntos A cero
+L 0x1448 llena_los_colores Con el valor B
+L 0x145B casillas_en_orden Por columnas dentro de cada tercio
+L 0x1474 enciende_la_pantalla Registro 1
+L 0x147F llena_la_vram BC bytes de A, desde HL
+L 0x148F un_byte_a_la_vram -
+L 0x14A3 a_la_vram BC bytes de DE en HL
+L 0x14C6 apunta_para_escribir HL, la direccion de la VRAM
+L 0x14EB color_del_msx Con la tabla de 0x1500
+L 0x1580 pantalla_de_un_color Borra los puntos y pone el color A
+L 0x159E quita_los_sprites -
+L 0x15A4 cierra_la_ventana Dos rayas que se juntan
+L 0x15CD una_raya -
+L 0x15FC una_casilla_roja -
+L 0x161A borra_a_casillas -
+L 0x162E una_letra Sus ocho puntos y su color
+L 0x1663 escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x1691 escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x17DF pinta_las_energias -
+L 0x17FA una_barra De abajo arriba
+L 0x182D tres_colores -
+L 0x1837 mapa_de_los_caminos Una marca por explorador, en su raya
+L 0x189D pinta_una_marca -
+L 0x18B5 borra_una_marca -
+L 0x18D6 numero_al_azar Con el registro R
+L 0x18E7 temblor Una lista de cuanto sube y baja la ventana
+L 0x1936 pide_una_letra Recorre el teclado
+L 0x1A19 arranque Pantalla, sonido, la clave y el marcador
+L 0x1A2C pide_que_dispares -
+L 0x1A41 vuelta_de_la_partida Todo lo que se mueve, una vez
+L 0x1A7A empieza_la_fase Con los que digan la clave, y las panteras en su sitio
+L 0x1B59 pausa Espacio, a empezar de cero; otra, sigue
+L 0x1BD9 cae_en_la_pantalla Sin acarreo, y E, su columna
+L 0x1BF8 pinta_una_figura La A: varias piezas, cada una con su sitio
+L 0x2230 pantalla_del_plano Las ocho piezas grandes de esta pantalla
+L 0x224B una_fila_de_piezas Cuatro, de dos por dos
+L 0x2298 mueve_al_que_mandas Anda, se agacha, y pasa de pantalla
+L 0x2389 acaba_el_camino Los tres finales
+L 0x23B0 tope_de_abajo -
+L 0x23DA pinta_a_los_exploradores A los tres
+L 0x24AC mira_si_cae_al_pozo -
+L 0x24DF pieza_de_debajo La del suelo en ese sitio
+L 0x24F3 sitio_en_el_plano -
+L 0x250E muere -
+L 0x2524 espera_tras_la_muerte Y pasa a otro
+L 0x2534 busca_uno_vivo Si no queda ninguno, GAME OVER
+L 0x254B game_over -
+L 0x2565 espera_otra_tecla -
+L 0x256B mueve_al_estegosaurio Da un coletazo cuando pasas; al empezar, al azar
+L 0x2637 le_da_el_coletazo Quita energia y frena
+L 0x2656 mueve_los_pterodactilos Veintiseis
+L 0x26E9 quien_esta_cerca De los tres, el que pise su terreno
+L 0x2709 un_pterodactilo Baja cuando pasas
+L 0x28E4 elige_explorador Teclas 1, 2 y 3, si no ha muerto
+L 0x290A ficha_de_uno IX, la del A
+L 0x291D mueve_las_panteras Veintinueve
+L 0x29DA una_pantera Persigue, y salta encima
+L 0x2B08 sigue_quieto -
+L 0x2CA8 le_quita_energia A puntos; con el truco, un RET
+L 0x2CC1 mueve_los_tiranosaurios Nueve
+L 0x2DA3 un_tiranosaurio Vigila, cierra el paso y ataca
+L 0x2E6D la_empujas O te da
+L 0x2EEC empieza_un_ataque -
+L 0x2F07 salta_encima_de_el -
+L 0x307C cura_grauben Con la N: sube la energia de los que esten con ella
+L 0x30A0 cura_a_uno Hasta 32
+L 0x30C8 mira_si_han_llegado Y si no queda nadie por llegar, el final
+L 0x30EE enhorabuena Y los nombres de los que lo han conseguido
+L 0x3124 mira_si_llega_uno A cualquiera de las tres playas
+L 0x9F0A sonido_y_musica El sonido pedido, y las tres voces
+L 0x9F41 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x9F60 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x9F6E una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x9F8D lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x9F9C es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x9FAF empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x9FC7 deja_la_partitura Guarda por donde va y pone la duracion
+L 0x9FD9 sigue_la_nota Un cuadro menos de esta nota
+L 0x9FEE paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0xA02F paso_de_tono Una de las tres partes de la envolvente de tono
+L 0xA092 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0xA0C4 envolvente_del_ruido Mueve el periodo del ruido
+L 0xA10E arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0xA126 arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0xA13E arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0xA15A orden_volumen El byte que sigue es el volumen
+L 0xA163 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0xA178 orden_mezcla Tono, ruido o los dos
+L 0xA183 orden_fin Calla la voz
+L 0xA1A8 orden_tempo Saca el tempo de una division
+L 0xA1C2 orden_ruido Fija el periodo del ruido
+L 0xA1D6 orden_silencio Espera sin tocar
+L 0xA1DA orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0xA1E9 orden_ligadura Suma varias duraciones
+L 0xA20C orden_dan_vueltas Marca que envolventes se repiten
+L 0xA220 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0xA269 orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0xA2A3 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0xA2C0 orden_frase Salta a una frase y guarda por donde iba
+L 0xA2DC orden_fin_de_frase Vuelve a donde estaba
+L 0xA2ED orden_transporte Sube o baja las notas de esta voz
+L 0xA2F7 transporte_de_la_voz HL, donde se guarda
+L 0xA302 multiplica HL = A por DE
+L 0xA317 divide BC entre DE
+L 0xA331 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0xA33E manda_al_psg Los once primeros registros, de la copia al PSG
+L 0xA5F7 calla_las_tres_voces Las tres, a una partitura vacia
+L 0xA615 ensenia_el_marcador -
+L 0xAD97 pide_la_clave Y no sigue hasta que vale
+L 0xADEC mira_la_clave Una de ocho: siete combinaciones, y el truco, POFAVO
+L 0xAE1E compara_ocho -
+L 0xAE84 tabla_de_bytes_girados 256, en 0xB800
+L 0x23A6 pasa_a_la_derecha -
+L 0x2AC6 te_coge_la_pantera -
+C 0x1126 no era la del chip de video
+C 0x11fd cuatro bytes por dibujo
+C 0x126e el ancho, por dos
+C 0x126f por cuatro
+C 0x1270 ocho puntos por byte
+C 0x1399 las filas, por dos
+C 0x139a por cuatro
+C 0x139b ocho rayas por fila
+C 0x1bf9 dos bytes por figura
+C 0x2aa0 tres bytes por paso
+C 0xa04a el tono sube
+C 0xa2ac ya esta en la voz que toca
+C 0xa332 dos bytes por palabra
+C 0xae17 un ret, si era POFAVO
+C 0xae19 en la rutina que quita energia: ya no hay manera de perderla
+C 0xae1c con acarreo: la clave vale
+C 0x1126 no era la del chip de video
+C 0x11fd cuatro bytes por dibujo
+C 0x126e el ancho, por dos
+C 0x126f por cuatro
+C 0x1270 ocho puntos por byte
+C 0x1399 las filas, por dos
+C 0x139a por cuatro
+C 0x139b ocho rayas por fila
+C 0x1bf9 dos bytes por figura
+C 0x2aa0 tres bytes por paso
+C 0xa04a el tono sube
+C 0xa2ac ya esta en la voz que toca
+C 0xa332 dos bytes por palabra
+C 0xae17 un ret, si era POFAVO
+C 0xae19 en la rutina que quita energia: ya no hay manera de perderla
+C 0xae1c con acarreo: la clave vale
+D 0x10E9 0x10EC pila_guardada -
+D 0x110F 0x1110 si_ya_hay_colores -
+D 0x1154 0x115D registro_1 -
+D 0x115D 0x115E sonido_pedido -
+D 0x11F8 0x11FA relleno_11F8 Relleno entre rutinas
+D 0x12DC 0x12E2 teclas_de_elegir Fila y bit del 3, el 2 y el 1
+D 0x12E2 0x12E4 tecla_n Fila y bit
+D 0x1436 0x143E valores_del_vdp Del 7 al 0
+D 0x1499 0x14A3 trozo_1499 Un trozo de programa que nadie ejecuta
+D 0x14B5 0x14C6 trozo_14B5 Un trozo de programa que nadie ejecuta
+D 0x14D3 0x14EB trozo_14D3 Un trozo de programa que nadie ejecuta
+D 0x14F4 0x1500 trozo_14F4 Un trozo de programa que nadie ejecuta
+D 0x1500 0x1580 colores_del_spectrum El byte de color del MSX para cada uno de los 128
+D 0x15E3 0x15FC trozo_15E3 Un trozo de programa que nadie ejecuta
+D 0x16AF 0x17DF letras De la A a la Z, y las cifras, ocho bytes cada una
+D 0x18C5 0x18C7 marca_borrada -
+D 0x18C7 0x18CF marcas Una por desvio
+D 0x18CF 0x18D6 donde_estan_las_marcas Y la cuenta del parpadeo
+D 0x18E5 0x18E7 numero_de_antes -
+D 0x1918 0x1919 lo_que_tiembla -
+D 0x1919 0x1936 lista_del_temblor -
+D 0x195E 0x1A18 teclas_para_escribir Bit y letra de cada tecla
+D 0x1A18 0x1A19 letra_pulsada -
+D 0x1B8F 0x1BD9 textos_de_la_pausa -
+D 0x1C32 0x1D0E figuras Ciento diez: donde esta cada una
+D 0x1D0E 0x2230 piezas_de_las_figuras Cuantas, y de cada una: columna, linea y dibujo
+D 0x2277 0x2278 pantalla_actual -
+D 0x2278 0x2298 losetas_de_la_pantalla Dieciseis columnas a medias
+D 0x2354 0x2359 quien_manda Y la espera tras una muerte
+D 0x2359 0x2371 los_tres_exploradores Ocho bytes cada uno
+D 0x2371 0x2389 los_tres_exploradores_copia Para volver a empezar
+D 0x23AF 0x23B0 si_no_deja_pasar -
+D 0x2485 0x2488 mando_leido -
+D 0x2488 0x24AC dibujos_de_andar De pie, agachado y girando
+D 0x24DE 0x24DF cuenta_de_la_caida -
+D 0x25BE 0x25C2 estegosaurio_que_se_mueve -
+D 0x25DA 0x2637 pasos_del_coletazo Parejas de piezas grandes, hasta FF
+D 0x27C9 0x27CD dibujos_del_pterodactilo -
+D 0x27CD 0x27D1 dibujos_del_pterodactilo_alerta -
+D 0x27D1 0x27E0 picado_del_pterodactilo Cuanto baja y sube
+D 0x27E0 0x28E4 pterodactilos Veintiseis, diez bytes cada una
+D 0x2B1C 0x2B20 dibujos_de_la_pantera -
+D 0x2B20 0x2B86 saltos_de_la_pantera Alto, avance y dibujo
+D 0x2B86 0x2CA8 panteras Veintinueve, diez bytes cada uno
+D 0x2E6B 0x2E6D cuenta_del_tiranosaurio -
+D 0x2F44 0x2F4D dibujos_del_tiranosaurio -
+D 0x2F4D 0x3007 ataques_del_tiranosaurio Cuatro: alto, avance y dibujo
+D 0x3007 0x307C tiranosaurios Nueve, trece bytes cada una
+D 0x30C7 0x30C8 relleno_30C7 Relleno entre rutinas
+D 0x3123 0x3124 suelto_3123 Un byte que nadie usa
+D 0x3196 0x3197 si_se_ha_acabado -
+D 0x3197 0x319D quien_viene_de_la_fase_2 Con el bit 7, no viene; y quien ha llegado
+D 0x319D 0x3282 textos_del_final HAS LLEGADO A LA PLAYA, ENHORABUENA y GAME OVER
+D 0x3282 0x3376 piezas_grandes Sesenta y una: dos por dos piezas
+D 0x3376 0x3696 plano Cien pantallas de cuatro por dos piezas grandes
+D 0x3696 0x5896 piezas Sesenta y ocho, de 32 por 32 puntos
+D 0x5896 0x9D56 dibujos Con su mascara
+D 0x9D56 0x9F0A tabla_de_dibujos Ciento nueve: alto, ancho y donde esta
+D 0x9F2C 0x9F41 sonidos La voz y la partitura
+D 0xA353 0xA413 periodos El periodo del PSG para cada nota, 96
+D 0xA413 0xA431 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0xA431 0xA4D6 estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG y las tres fichas de 46 bytes
+D 0xA4D6 0xA4DF vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0xA4DF 0xA539 instrumentos Seis, de quince bytes
+D 0xA539 0xA551 instrumentos_de_ruido Cuatro, de seis bytes
+D 0xA551 0xA5F7 partituras Los efectos
+D 0xA635 0xACC5 marcador Siete filas de treinta casillas; luego es el bufer de la ventana
+D 0xACC5 0xAD97 colores_del_marcador -
+D 0xADCB 0xADE2 textos_de_la_clave -
+D 0xADE2 0xADEC clave_escrita -
+D 0xAE2C 0xAE84 claves Ocho: las letras, y quien viene
+D 0xAE95 0xAFC8 resto_AE95 Nadie lo lee

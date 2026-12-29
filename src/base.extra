@@ -1,0 +1,7 @@
+C 0x114c las lineas, por dos
+C 0x114d por cuatro
+C 0x114e ocho rayas por linea de texto
+C 0x1797 no era la del chip de video
+C 0x4912 el tono sube
+C 0x4b74 ya esta en la voz que toca
+C 0x4bfa dos bytes por palabra

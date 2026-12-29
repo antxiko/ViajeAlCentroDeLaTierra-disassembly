@@ -1,0 +1,317 @@
+# Viaje al Centro de la Tierra, fase2: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x1060 empieza -
+L 0x1063 carga_la_siguiente Se muda a 0xFF00 para leer encima de si misma
+L 0x1117 repite_o_pasa S, otra vez la fase; N, la siguiente
+L 0x1171 pausa Con la tecla de pausa: espacio, a empezar de cero; otra, sigue
+L 0x11F7 linea_del_bufer_en_puntos Igual, con la columna en puntos
+L 0x11FD linea_del_bufer HL, los puntos de la linea B y la columna C
+L 0x120D color_de_una_casilla HL, su byte en el bufer de colores
+L 0x1215 fila_de_32 HL = DE + B x 32 + C
+L 0x1223 punto_a_vram De B y C a HL
+L 0x1251 sube_la_sala Los dos tercios, puntos y colores
+L 0x1286 sube_por_columnas Ocho lineas de puntos y sus colores
+L 0x134E lee_el_mando E: derecha, izquierda, abajo, arriba y fuego
+L 0x135F una_del_mando Bit a bit
+L 0x1380 mira_una_tecla Z si esta pulsada
+L 0x138B lee_la_palanca E, igual que el teclado
+L 0x13C7 colores_de_una_pieza Cuatro por cuatro, al bufer, del derecho o del reves
+L 0x144C ensenia_un_dibujo B lineas de C columnas, a la VRAM
+L 0x148E ensenia_los_colores B filas de C, pasados a los del MSX
+L 0x14E0 pantalla_de_un_color Borra los puntos y pone el color A
+L 0x1536 interrupcion El efecto pedido y el sonido
+L 0x1583 pon_la_interrupcion Un jp a la nuestra en 0x0038
+L 0x15A6 escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x15C4 una_letra Sus ocho puntos y su color
+L 0x1616 escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x1766 borra_dos_tercios Puntos y colores, a cero
+L 0x1775 borra_4096 A cero, desde donde apunte
+L 0x201A arranque Pantalla, sonido, la clave y el marcador
+L 0x2058 empieza_la_fase Los tres, con todo
+L 0x2065 vuelta_de_la_partida Todo lo que se mueve, una vez
+L 0x2115 los_tres_exploradores Juntos en la primera sala, con toda la energia
+L 0x216E todo_como_al_principio Bichos, suelos y aranas
+L 0x21A2 figuras_de_la_sala HL, las ocho piezas grandes de la sala B, C
+L 0x21BA sala_del_plano HL, su byte en el plano de 22 por 27
+L 0x21D0 monta_la_sala Dos filas de cuatro piezas grandes, y lo que haya en ella
+L 0x2222 una_pieza_grande Dos por dos piezas
+L 0x225F pinta_una_pieza Sus puntos, y sus colores
+L 0x2265 puntos_de_una_pieza 32 lineas; con el bit 7, cabeza abajo
+L 0x228B dibujo_de_la_pieza 144 bytes cada una
+L 0x22A3 pieza_grande Las cuatro que la forman
+L 0x22AF que_hay_en_cada_casilla Un byte de marcas por cada pieza: suelo, cuesta, liana, pared, lava o geiser
+L 0x23D4 pinta_la_figura Con su trozo de colores
+L 0x23EB pinta_con_mascara Corrida lo que haga falta
+L 0x2498 pinta_la_que_trepa Igual, con la mitad de colores
+L 0x2523 pinta_los_colores_de_la_figura Sin tocar los del fondo que no toca
+L 0x2599 prepara_la_mascara Para los bordes
+L 0x25B4 guarda_los_puntos_de_detras Para reponerlos
+L 0x2607 guarda_los_colores_de_detras Para reponerlos
+L 0x2616 repon_lo_de_detras Todo lo guardado, del ultimo al primero
+L 0x264C nada_guardado -
+L 0x265D mueve_a_los_tres -
+L 0x2666 parpadea_en_el_mapa El punto de esta sala, en el pergamino de abajo
+L 0x26C5 entra_en_otra_sala Deja su punto en el mapa y la monta
+L 0x2718 punto_del_mapa HL y E, su byte y su bit
+L 0x2734 elige_explorador Teclas 1, 2 y 3, si no ha muerto
+L 0x277B gira_la_figura Con la tabla de bytes girados
+L 0x27C6 tabla_de_bytes_girados 256, en 0xB700
+L 0x27EC mueve_a_lidenbrock -
+L 0x27FE mueve_a_uno Se escribe por dentro lo que cambia de uno a otro
+L 0x291C mueve_a_axel -
+L 0x2931 mueve_a_grauben -
+L 0x2950 su_mando Lo pulsado, si es el que mandas
+L 0x295C anda_a_la_derecha O pasa a la sala de al lado
+L 0x298F anda_a_la_izquierda O pasa a la sala de al lado
+L 0x29BB dibujo_de_andar -
+L 0x29C5 le_da_una_bala Con acarreo si alguna cae a menos de C puntos
+L 0x2A14 el_que_mandas IX, su ficha
+L 0x2A55 empieza_a_saltar Arriba y a un lado
+L 0x2A9A sigue_el_salto Una lista de pasos
+L 0x2AA5 acaba_el_salto -
+L 0x2ABD salta_a_la_derecha -
+L 0x2AFC salta_a_la_izquierda -
+L 0x2B6E dispara Lidenbrock y Axel; Grauben, no
+L 0x2BE9 mueve_las_balas Cuatro como mucho
+L 0x2C46 pinta_una_bala -
+L 0x2C4F sin_balas -
+L 0x2C5D busca_el_suelo_que_cede En la lista de cinco salas
+L 0x2C8E suelo_ya_caido Lo borra del dibujo
+L 0x2CCC quita_el_suelo Sus marcas de pisar
+L 0x2CEF suelo_que_cede Cuenta mientras haya alguien encima
+L 0x2D73 suelo_que_cae Dibujo a dibujo
+L 0x2E0A mueve_las_nubes Catorce, de sala en sala
+L 0x2EFC le_toca_una_nube A los tres
+L 0x2F0B toca_a_uno Le apaga la linterna y le quita energia
+L 0x2F59 le_quita_energia C puntos; con el truco, un RET
+L 0x2F67 busca_los_geiseres En las marcas de la sala
+L 0x2F9F mueve_los_geiseres -
+L 0x2FFE busca_a_la_arana En la lista de seis salas
+L 0x3045 mueve_a_la_arana Va y viene, y cae a los catorce disparos
+L 0x30FA mueve_los_murcielagos Veintidos, por toda la cueva
+L 0x3200 cambia_de_sala_volando -
+L 0x32B2 muerde_el_murcielago Un golpe a cada uno que pille
+L 0x332E busca_la_lava En las marcas de la sala
+L 0x3363 mueve_la_lava Cuatro dibujos
+L 0x33B8 busca_donde_beber En la lista de catorce
+L 0x33E3 bebe Si esta en su sitio, le sube la energia
+L 0x3454 ya_puede_disparar -
+L 0x3459 marca_de_un_punto HL, la casilla del punto B, C
+L 0x3475 mira_el_suelo Pisa, baja una cuesta, cae o se quema
+L 0x34F9 pone_los_pies_en_el_suelo Y paga la caida, segun la altura
+L 0x353E sigue_cayendo -
+L 0x359D choca_con_la_pared Vuelve a donde estaba
+L 0x35E7 sube_por_la_liana -
+L 0x3626 se_centra_en_la_liana -
+L 0x3651 baja_por_la_liana -
+L 0x369F busca_una_cascada En la lista de seis salas
+L 0x36C0 mira_si_se_hunde Por la cascada
+L 0x36E0 sigue_muriendo 1, en una cascada; 2, en la lava; 3, sin energia
+L 0x3755 muere -
+L 0x3777 pasa_a_otro Al rato de morir uno
+L 0x3786 busca_uno_vivo Y si no queda ninguno, acaba la fase
+L 0x37AE sin_energia -
+L 0x37BB pinta_las_energias -
+L 0x37DF pinta_una_barra Solo lo que ha cambiado
+L 0x3857 punta_de_la_barra -
+L 0x3865 cansa C puntos de esfuerzo: cada cincuenta, uno de energia; con el truco, un RET
+L 0x3883 linterna Con la M
+L 0x38C8 a_oscuras Todos los colores, a rojo oscuro
+L 0x38DF mira_si_hay_luz Con una linterna encendida basta
+L 0x395F toca_a_la_arana -
+L 0x39A4 reparte_la_botella Con la N y mandando a Grauben: 32 de energia a cada uno de los que esten
+L 0x3A0C llena_la_botella Grauben, agachada al lado del agua
+L 0x3A62 le_da_un_geiser -
+L 0x3AB2 serpiente_del_lago En dos salas
+L 0x3B38 se_lo_ha_comido -
+L 0x3B78 pinta_la_serpiente -
+L 0x3B8F mira_si_salen Por la sala 15, 25
+L 0x3BA1 mira_si_sale_uno -
+L 0x3C9B acaba_la_fase Quien ha salido, y su clave
+L 0x3CF8 espera_otra_tecla -
+L 0x3E1E pide_que_dispares -
+L 0x3E30 copia_los_colores A 0xB800
+L 0x3EBC prepara_la_pantalla Registros, puntos, colores y casillas
+L 0x3ECD pon_los_registros Los ocho del VDP
+L 0x3EF2 llena_los_colores Con el valor B
+L 0x3EF8 llena_de_un_valor DE veces B, desde HL
+L 0x3F29 apunta_para_escribir HL, la direccion de la VRAM
+L 0x3F43 espera_una_tecla Cualquiera
+L 0x3F49 espera_a_que_sueltes Todas
+L 0x3F4F hay_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x3F67 toca_un_efecto En la primera voz que este callada
+L 0x3F93 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x3FB2 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x3FC0 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x3FDF lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x3FEE es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x4001 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x4019 deja_la_partitura Guarda por donde va y pone la duracion
+L 0x402B sigue_la_nota Un cuadro menos de esta nota
+L 0x4040 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x4081 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x40E4 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x4116 envolvente_del_ruido Mueve el periodo del ruido
+L 0x4160 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x4178 arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x4190 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x41AC orden_volumen El byte que sigue es el volumen
+L 0x41B5 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x41CA orden_mezcla Tono, ruido o los dos
+L 0x41D5 orden_fin Calla la voz
+L 0x41FA orden_tempo Saca el tempo de una division
+L 0x4214 orden_ruido Fija el periodo del ruido
+L 0x4228 orden_silencio Espera sin tocar
+L 0x422C orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0x423B orden_ligadura Suma varias duraciones
+L 0x425E orden_dan_vueltas Marca que envolventes se repiten
+L 0x4272 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x42BB orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x42F5 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x4312 orden_frase Salta a una frase y guarda por donde iba
+L 0x432E orden_fin_de_frase Vuelve a donde estaba
+L 0x433F orden_transporte Sube o baja las notas de esta voz
+L 0x4349 transporte_de_la_voz HL, donde se guarda
+L 0x4354 multiplica HL = A por DE
+L 0x4369 divide BC entre DE
+L 0x4383 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0x4390 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0x46DD calla_las_tres_voces Las tres, a una partitura vacia
+L 0xADD0 pide_la_clave Y no sigue hasta que vale
+L 0xAE27 mira_la_clave EVAMARIASEFUE, o el truco, POFAVO
+L 0xAE50 compara_catorce -
+L 0xAE80 pide_una_letra Recorre el teclado
+L 0x14C7 numero_al_azar Sumando bytes de la memoria de 0x2000 a 0x3FFF
+L 0x24B1 pinta_los_puntos_con_mascara -
+L 0x3440 llenaba_la_botella Un RET: lo de detras la llenaba de golpe
+L 0x3987 borde_de_la_arana -
+L 0x3EE8 borra_los_puntos A cero
+L 0x3F05 casillas_en_orden Por columnas dentro de cada tercio
+L 0x3F1E enciende_la_pantalla Registro 1
+C 0x153b no era la del chip de video
+C 0x277e ocho puntos por byte
+C 0x2ff4 el azar: 0 o 2, por dos
+C 0x2ff5 por cuatro
+C 0x2ff6 0 o 16
+C 0x3440 aqui iba un ld a,(0x3453): detras sigue lo que ponia la botella a tope
+C 0x409c el tono sube
+C 0x42fe ya esta en la voz que toca
+C 0x4384 dos bytes por palabra
+C 0x2b8b es Grauben: ella no dispara
+C 0xae48 un ret al principio de la que quita energia
+C 0xae4b y otro en la que cansa: ya no hay manera de perderla
+C 0xae4e con acarreo: la clave vale
+C 0x153b no era la del chip de video
+C 0x277e ocho puntos por byte
+C 0x2ff4 el azar: 0 o 2, por dos
+C 0x2ff5 por cuatro
+C 0x2ff6 0 o 16
+C 0x3440 aqui iba un ld a,(0x3453): detras sigue lo que ponia la botella a tope
+C 0x409c el tono sube
+C 0x42fe ya esta en la voz que toca
+C 0x4384 dos bytes por palabra
+C 0x2b8b es Grauben: ella no dispara
+C 0xae48 un ret al principio de la que quita energia
+C 0xae4b y otro en la que cansa: ya no hay manera de perderla
+C 0xae4e con acarreo: la clave vale
+D 0x1085 0x10DA lector_mudado Se copia a 0xFF00: lee la fase 3 encima de esta
+D 0x10DA 0x1117 textos_de_la_cinta -
+D 0x1138 0x1171 textos_de_elegir S REPITE LA FASE, N PASA A LA SIGUIENTE
+D 0x11AD 0x11F7 textos_de_la_pausa -
+D 0x1212 0x1215 suelto_1212 3 bytes que nadie usa
+D 0x123A 0x1250 trozo_123A Un trozo de programa que nadie ejecuta
+D 0x1250 0x1251 si_repinta -
+D 0x1320 0x134E trozo_1320 Un trozo de programa que nadie ejecuta
+D 0x13BF 0x13C7 teclas_de_elegir Fila y bit del 0, el 3, el 2 y el 1
+D 0x13F8 0x144C trozo_13F8 Un trozo de programa que nadie ejecuta
+D 0x146C 0x148E trozo_146C Un trozo de programa que nadie ejecuta
+D 0x151B 0x1536 trozo_151B Un trozo de programa que nadie ejecuta
+D 0x1591 0x1595 efecto_pedido -
+D 0x1595 0x15A6 efectos Donde esta cada uno
+D 0x1636 0x1766 letras De la A a la Z, y las cifras, ocho bytes cada una
+D 0x1785 0x1786 si_hay_arana -
+D 0x1786 0x1AF2 posturas Que color lleva cada casilla de cada postura: punteros y mascaras
+D 0x1AF2 0x1B38 mas_posturas -
+D 0x1B38 0x1B46 estado_de_la_sala La botella, lo guardado, los geiseres, el agua y el suelo
+D 0x1B46 0x1C3C vuelos Diecisiete recorridos: cuanto, y hacia donde
+D 0x1C3C 0x1C54 variables_de_pintar -
+D 0x1C54 0x1C84 aranas Seis: sala, sitio, si ha caido y cuanto se mueve
+D 0x1C84 0x1C8C dibujos_de_la_arana -
+D 0x1C8C 0x1CA4 cascadas Seis: la sala, y de donde a donde
+D 0x1CA4 0x1CB7 balas Cuatro: de quien, sitio y velocidad
+D 0x1CB7 0x1CD5 dibujos_del_geiser Cinco: donde, dibujo y alto
+D 0x1CD5 0x1CDD dibujos_de_la_lava -
+D 0x1CDD 0x1D07 donde_beber Catorce: la sala, y de donde a donde
+D 0x1D07 0x1D0D estallidos -
+D 0x1D0D 0x1D61 nubes Catorce: sitio, sala y marcas
+D 0x1D61 0x1D8E suelos_que_ceden Cinco: sala, ancho, sitio y aguante
+D 0x1D8E 0x1DBB suelos_que_ceden_copia Para volver a empezar
+D 0x1DBB 0x1DE6 pasos_del_salto Cuanto se mueve en cada vuelta
+D 0x1DE6 0x1E0D los_tres_exploradores Lidenbrock, Axel y Grauben, trece bytes cada uno
+D 0x1E0D 0x1ED3 murcielagos_copia Para volver a empezar
+D 0x1ED3 0x1F99 murcielagos Veintidos, nueve bytes cada uno
+D 0x1F99 0x1FA1 dibujos_de_los_murcielagos -
+D 0x1FA1 0x1FB1 rumbos_posibles Que vuelo puede seguir a cada uno
+D 0x1FB1 0x1FD1 donde_esta_cada_vuelo -
+D 0x1FD1 0x1FE2 variables_de_la_partida -
+D 0x1FE2 0x2014 dibujos_de_los_tres Donde esta cada uno
+D 0x2014 0x201A saltos_en_marcha -
+D 0x20BA 0x20C0 suelto_20BA 6 bytes que nadie usa
+D 0x20C0 0x20C2 pila_del_menu -
+D 0x20C2 0x2115 trozo_20C2 Un trozo de programa que nadie ejecuta
+D 0x21A0 0x21A2 quien_ha_salido Y quien ya no juega: un bit cada uno
+D 0x2365 0x23A5 marcas_de_la_sala Una por casilla: suelo, cuesta, liana, pared, lava o geiser
+D 0x23A5 0x23C2 piezas_de_suelo Las que se pisan
+D 0x23C2 0x23D4 piezas_de_liana Las que se trepan
+D 0x26C4 0x26C5 cuenta_del_parpadeo -
+D 0x272C 0x2734 bits De izquierda a derecha
+D 0x27DB 0x27EC trozo_27DB Un trozo de programa que nadie ejecuta
+D 0x2908 0x290A suelto_2908 2 bytes que nadie usa
+D 0x29C4 0x29C5 dibujo_forzado -
+D 0x2A2A 0x2A55 trozo_2A2A Un trozo de programa que nadie ejecuta
+D 0x2B3A 0x2B6E trozo_2B3A Un trozo de programa que nadie ejecuta
+D 0x2BE8 0x2BE9 si_no_puede_disparar -
+D 0x2DDC 0x2E0A dibujos_del_suelo_que_cae Para dos, tres o cuatro casillas
+D 0x3044 0x3045 disparos_que_aguanta La arana: catorce
+D 0x30F9 0x30FA cuenta_de_la_arana -
+D 0x343F 0x3440 lo_que_ha_bajado -
+D 0x3441 0x3454 trozo_3441 Un trozo de programa que nadie ejecuta
+D 0x3862 0x3865 barra Tres bytes
+D 0x38C7 0x38C8 si_sigue_la_m -
+D 0x3A0B 0x3A0C si_sigue_la_n -
+D 0x3B42 0x3B52 mascaras_de_la_serpiente -
+D 0x3B52 0x3B5B por_donde_va_la_serpiente -
+D 0x3B5B 0x3B78 pasos_de_la_serpiente Cuanto sale y con que dibujo
+D 0x3BEF 0x3C9B textos_de_haber_salido LIDENBROCK, AXEL y GRAUBEN
+D 0x3D01 0x3E1E textos_del_final Quien ha salido, y la clave
+D 0x3E3C 0x3EBC colores_del_spectrum El byte de color del MSX para cada uno de los 128
+D 0x3EE0 0x3EE8 valores_del_vdp Del 7 al 0
+D 0x3F36 0x3F43 trozo_3F36 Un trozo de programa que nadie ejecuta
+D 0x43A5 0x4465 periodos El periodo del PSG para cada nota, 96
+D 0x4465 0x4483 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x4483 0x4528 estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG y las tres fichas de 46 bytes
+D 0x4528 0x4531 vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0x4531 0x4621 instrumentos Dieciseis, de quince bytes
+D 0x4621 0x4639 instrumentos_de_ruido Cuatro, de seis bytes
+D 0x4639 0x46DD partituras Los efectos
+D 0x46FC 0x6E5C piezas Setenta, de 32 por 32: 128 bytes de puntos y 16 de colores
+D 0x6E5C 0x6E72 resto_6E5C -
+D 0x6E72 0x70C4 plano 27 filas de 22 salas; FF, roca
+D 0x70C4 0x7834 salas Doscientas treinta y ocho: cuatro por dos piezas grandes
+D 0x7834 0x7A94 piezas_grandes Ciento cincuenta y dos: dos por dos piezas
+D 0x7A94 0x7B14 nube Sin mascara: 64 por 16
+D 0x7B14 0x7ED4 geiser Cinco dibujos
+D 0x7ED4 0x84EC lidenbrock Sus posturas
+D 0x84EC 0x8BF4 axel Sus posturas
+D 0x8BF4 0x93EC grauben Sus posturas
+D 0x93EC 0x950C murcielago Tres dibujos
+D 0x950C 0x978C serpiente Cinco dibujos
+D 0x978C 0x979C bala -
+D 0x979C 0x9D9C arana Tres dibujos
+D 0x9D9C 0xA4D0 sitio_de_trabajo Lo guardado, la figura girada y las listas de geiseres: se escribe antes de leerse
+D 0xA4D0 0xACD0 marcador Ocho filas de 32 casillas; luego es el bufer de la sala
+D 0xACD0 0xADD0 colores_del_marcador -
+D 0xAE00 0xAE27 textos_de_la_clave Y lo que se va escribiendo
+D 0xAE5E 0xAE80 claves POFAVO y EVAMARIASEFUE
+D 0xAEA7 0xAF61 teclas_para_escribir Bit y letra de cada tecla
+D 0xAF61 0xAF62 letra_pulsada -
+D 0xAF62 0xAFC8 resto_AF62 Nadie lo lee

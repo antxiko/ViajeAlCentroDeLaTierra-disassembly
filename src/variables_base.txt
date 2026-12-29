@@ -1,0 +1,29 @@
+1000 si se juega con la palanca
+1001 la fase elegida
+1002 las teclas del juego
+100c la tecla de pausa
+1098 el numero de fase, dentro del cp
+10cb el largo del ultimo bloque, dentro del ld
+17c5 el registro 1 que se quiere
+1863 lo que falta para volver a los creditos
+193c el mando, en la linea del menu
+196b la fase, en la linea del menu
+44de el final de la tabla de teclas
+47ae donde se guarda la tecla que se pide
+47b0 que tecla ha sido
+47dc si la musica ya suena
+4cf9 que voz es
+4cfa el tempo
+4cfb la copia de los registros del PSG
+4d01 el periodo del ruido
+4d02 la mezcla de los canales
+4d03 la copia de los volumenes
+4d06 las fichas de las voces
+4d90 las cuentas del ruido
+4d9a que envolventes se repiten
+4d9b el ruido de base
+4d9c lo que suma su envolvente
+4d9d que voz lleva el ruido
+4d9e por donde seguir en cada voz
+4da4 el transporte de cada voz
+fff0 el numero de fase leido de la cinta

@@ -1,0 +1,5 @@
+0xDC60  # el USR del BASIC
+0xDD50  # lee_un_bloque la mete en la pila
+0xDD5F  # tres entradas mas, para las ranuras de antes; nadie las llama
+0xDD64  # tres entradas mas, para las ranuras de antes; nadie las llama
+0xDD69  # tres entradas mas, para las ranuras de antes; nadie las llama

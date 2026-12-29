@@ -1,0 +1,12 @@
+# Viaje al Centro de la Tierra, pantalla: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x9580 ensenia_la_pantalla Los puntos, y los colores del Spectrum pasados a los del MSX
+C 0x959e la altura, por dos
+C 0x959f por cuatro
+C 0x95a0 ocho rayas por linea de texto
+C 0x959e la altura, por dos
+C 0x959f por cuatro
+C 0x95a0 ocho rayas por linea de texto
+D 0x9500 0x9580 colores_del_spectrum El byte de color del MSX para cada uno de los 128
+D 0x9629 0x9631 valores_del_vdp Del 7 al 0
+D 0x968C 0xAE8C puntos_de_la_pantalla Por columnas de 32 y lineas de 192
+D 0xAE8C 0xB18C colores_de_la_pantalla 768, como los del Spectrum

@@ -1,0 +1,18 @@
+0x1060  # jp del cargador
+0x1085  # se copia a 0xFF00: lee la fase
+0x1792  # interrupcion, en 0x38
+0x4A22  # orden 80 de la musica, tabla en 0x4CDB
+0x4A2B  # orden 83 de la musica, tabla en 0x4CDB
+0x4A40  # orden 81 de la musica, tabla en 0x4CDB
+0x4A4B  # orden 8B de la musica, tabla en 0x4CDB
+0x4A70  # orden 85 de la musica, tabla en 0x4CDB
+0x4A8A  # orden 88 de la musica, tabla en 0x4CDB
+0x4A9E  # orden 84 de la musica, tabla en 0x4CDB
+0x4AA2  # orden 82 de la musica, tabla en 0x4CDB
+0x4AB1  # orden 86 de la musica, tabla en 0x4CDB
+0x4AD4  # orden 8A de la musica, tabla en 0x4CDB
+0x4AE8  # orden 87 de la musica, tabla en 0x4CDB
+0x4B31  # orden 89 de la musica, tabla en 0x4CDB
+0x4B88  # orden 8C de la musica, tabla en 0x4CDB
+0x4BA4  # orden 8D de la musica, tabla en 0x4CDB
+0x4BB5  # orden 8E de la musica, tabla en 0x4CDB

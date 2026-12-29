@@ -1,0 +1,4 @@
+0x1060  # jp del menu, al acabar de leer la fase
+0x1502  # interrupcion, en 0x38
+0x1B98  # el jr de 0x1B96 salta aqui, mas o menos adentro segun lo que haya que correr
+0x1BD1  # el jr de 0x1BCF salta aqui, igual

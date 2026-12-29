@@ -1,0 +1,148 @@
+# Viaje al Centro de la Tierra, fase1: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x1060 empieza -
+L 0x1116 punto_del_bufer HL, su byte, y E, su bit
+L 0x1129 linea_del_bufer HL, el byte de la linea B y la columna C
+L 0x1144 color_de_una_casilla Su sitio en la tabla de colores
+L 0x1150 casilla_a_vram Igual, con C en casillas
+L 0x1156 punto_a_vram De B y C a HL
+L 0x116F sube_el_dibujo Los puntos: 160 lineas de 28 bytes
+L 0x1193 sube_los_colores 20 filas de 28
+L 0x11B7 sube_por_columnas Puntos
+L 0x11D9 sube_colores_por_columnas Cada color, ocho veces
+L 0x1202 lee_el_mando E: derecha, izquierda, abajo, arriba y fuego
+L 0x120B lee_el_teclado E, las cinco teclas
+L 0x1213 una_del_mando De cinco
+L 0x1234 mira_una_tecla Z si esta pulsada
+L 0x123F lee_la_palanca E, igual que el teclado
+L 0x1273 colores_del_bloque_grande Cuatro por cuatro, al bufer
+L 0x12A2 colores_de_un_bloque_de_otro_alto A filas
+L 0x12AE ensenia_un_dibujo B lineas de C columnas, a la VRAM
+L 0x12CC copia_al_bufer B lineas de C columnas
+L 0x12F8 llena_un_rectangulo B filas de C casillas, del color A
+L 0x131E linea_siguiente_en_la_vram Al acabar una casilla pasa a la de al lado
+L 0x132C ensenia_los_colores B filas de C, pasados a los del MSX
+L 0x1352 espera_un_rato A veces 16 KB
+L 0x1361 numero_al_azar Sumando bytes de la memoria de 0x2000 a 0x3FFF
+L 0x137C pantalla_de_un_color Borra los puntos y pone el color A
+L 0x1385 solo_los_colores -
+L 0x1388 llena_un_trozo 6.144 bytes
+L 0x139A guarda_el_dibujo En 0x93B0
+L 0x13A6 aparece_poco_a_poco En ocho pasadas, un punto de cada ocho en cada una
+L 0x13BB se_borra_poco_a_poco Lo mismo, al reves
+L 0x13F6 espera_una_tecla Hasta que haya alguna
+L 0x13FC espera_que_suelten Hasta que no haya ninguna
+L 0x1402 hay_alguna_tecla Las nueve filas
+L 0x1449 prepara_la_pantalla Registros, puntos, colores y casillas
+L 0x145A pon_los_registros Los ocho del VDP
+L 0x1475 borra_los_puntos A cero
+L 0x147F llena_los_colores Con el valor B
+L 0x1487 llena_de_un_valor DE veces B, desde HL
+L 0x1494 casillas_en_orden Por columnas dentro de cada tercio
+L 0x14AD enciende_la_pantalla Registro 1
+L 0x14B8 apunta_para_escribir HL, la direccion de la VRAM
+L 0x14D2 sube_a_la_vram BC bytes de la memoria
+L 0x14E4 llena_la_vram BC bytes de A
+L 0x14F4 pon_la_interrupcion Un jp a la nuestra en 0x0038
+L 0x1502 interrupcion Solo mira al VDP: en esta fase no hay sonido
+L 0x1509 color_del_msx Con la tabla de 0x1536
+L 0x1546 repite_o_pasa S, otra vez la fase; N, la siguiente
+L 0x15A0 ensenia_la_clave EVAMARIASEFUE, la de la fase 2
+L 0x15ED carga_la_siguiente Se muda a 0xFF00 para leer encima de si misma
+L 0x16A1 una_letra Sus ocho puntos y su color
+L 0x16D6 escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x1704 escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x18AC arranque Pantalla, tablas y el paseo
+L 0x18CE una_pantalla_del_paseo Monta la calle y anda por ella
+L 0x18D4 un_paso_del_paseo Hasta que se acaban los 146
+L 0x18FC acaba_el_paseo El salon, el papel, y empieza el puzle
+L 0x1944 borra_el_bufer Los puntos a cero, y los colores a blanco sobre negro
+L 0x195F mueve_la_arena Diez granos, y cuando no quedan baraja otra vez
+L 0x19AE cae_un_grano -
+L 0x19C5 suelta_un_grano Uno de cada seis cuadros
+L 0x19F9 baja_el_nivel Quita arena de arriba y la pone abajo
+L 0x1A7E da_la_vuelta_al_reloj En tres dibujos, y vuelta a barajar
+L 0x1AAC reloj_lleno -
+L 0x1AE4 monta_la_calle Las 35 piezas de esta pantalla, al bufer
+L 0x1AF6 filas_de_piezas Cinco de siete
+L 0x1B2E pinta_una_pieza Sus 32 lineas y sus colores
+L 0x1B34 copia_32_por_32 Cuatro bytes por linea
+L 0x1B36 copia_de_cuatro A lineas
+L 0x1B48 dibujo_de_la_pieza 144 bytes cada una
+L 0x1B66 pinta_la_figura Con mascara, y corrida lo que haga falta
+L 0x1C09 prepara_la_mascara Para los bordes
+L 0x1C24 guarda_lo_de_detras De la figura, para reponerlo
+L 0x1C77 repon_lo_de_detras Todo lo guardado, del ultimo al primero
+L 0x1CAD nada_guardado -
+L 0x1CBE prepara_el_paseo Donde empieza y el guion
+L 0x1ED6 anda_a_la_derecha -
+L 0x1F04 pantalla_siguiente A la penultima llega y baja unos puntos
+L 0x1F34 anda_a_la_izquierda -
+L 0x1F4D pantalla_anterior -
+L 0x1F68 vuelve_a_la_primera -
+L 0x1FA0 mueve_y_pinta_al_paseante -
+L 0x1FB0 sigue_el_guion Parejas: cuanto tiempo y que hace; 0, quieto; 1, a la derecha; 2, a la izquierda
+L 0x1FDC piezas_en_su_sitio -
+L 0x1FE9 baraja_las_piezas Doscientos cincuenta y seis movimientos al azar
+L 0x20D8 puzle Lo pinta y no acaba hasta que las doce estan en su sitio
+L 0x214C una_vuelta_del_puzle Mano, arena y piezas
+L 0x2196 mano_a_la_derecha -
+L 0x21A2 mano_a_la_izquierda -
+L 0x21AE mano_abajo -
+L 0x21BA mano_arriba -
+L 0x21C6 empuja_la_pieza Al hueco, si lo tiene al lado
+L 0x224B pinta_las_piezas Las doce, y la mano encima
+L 0x2299 dibujo_del_trozo 128 bytes cada uno
+L 0x22AB ensenia_el_salon Y las siete imagenes en que coge el papel
+L 0x2320 agranda_el_mapa Un rectangulo que crece, y el mapa entero
+L 0x2404 pinta_al_paseante Girandolo si va a la izquierda
+L 0x2411 gira_la_figura Con la tabla de 0x7F00
+L 0x243A tabla_de_bytes_girados 256, en 0x7F00
+L 0x244F tapa_la_puerta Dos piezas por delante, en la primera pantalla
+L 0x1B49 dibujo_de_la_pieza_a Lo mismo, con la pieza ya en A
+D 0x1063 0x110E letras_repetidas Ristras del teclado: relleno
+D 0x110E 0x1116 colores_del_destello Ocho, uno por pasada
+D 0x12DF 0x12F8 trozo_12DF Un trozo de programa que nadie ejecuta
+D 0x1413 0x1449 trozo_1413 Un trozo de programa que nadie ejecuta
+D 0x146D 0x1475 valores_del_vdp Del 7 al 0
+D 0x14C7 0x14D2 trozo_14C7 Un trozo de programa que nadie ejecuta
+D 0x1536 0x1546 colores_del_spectrum Dieciseis: los del Spectrum, en el MSX
+D 0x1567 0x15A0 textos_de_elegir S REPITE LA FASE, N PASA A LA SIGUIENTE
+D 0x15B0 0x15ED textos_de_la_clave CODIGO PARA LA SIGUIENTE FASE: EVAMARIASEFUE
+D 0x160F 0x1664 lector_mudado Se copia a 0xFF00: lee la fase 2 encima de esta
+D 0x1664 0x16A1 textos_de_la_cinta -
+D 0x1722 0x1852 letras De la A a la Z, y las cifras, ocho bytes cada una
+D 0x1852 0x1883 variables_de_la_fase Del paseo, de la arena y de la mano
+D 0x1883 0x1892 texto_que_no_sale BIEN y MUY MALO, sin acabar: nadie lo escribe
+D 0x1892 0x189E dibujos_del_paseante Donde esta cada uno
+D 0x189E 0x18AC resto_189E Nadie lo lee
+D 0x1941 0x1944 cuenta_del_paseo La pila de antes, y los pasos que quedan
+D 0x1A7D 0x1A7E cuadros_por_grano -
+D 0x1B5C 0x1B66 trozo_1B5C Un trozo de programa que nadie ejecuta
+D 0x1CE7 0x1ED6 trozo_1CE7 Un trozo de programa que nadie ejecuta
+D 0x2319 0x2320 esperas_del_salon Una por imagen
+D 0x23F0 0x2404 texto_de_prueba ESTO ES UNA PRUEBA: nadie lo escribe
+D 0x246D 0x2541 resto_246D Nadie lo lee
+D 0x2541 0x2577 granos_de_arena Diez parejas, y FF
+D 0x2577 0x257C nivel_de_la_arena Por donde va, y lo que falta a cada lado
+D 0x257C 0x25A7 filas_de_arena Cuantos granos caben en cada fila del reloj
+D 0x25A7 0x25D1 fichas_de_lo_guardado Seis bytes cada una
+D 0x25D1 0x29D7 puntos_guardados Lo que habia detras de la figura
+D 0x29D7 0x2AF7 figura_girada Donde se deja la figura al girarla
+D 0x2AF7 0x2B03 piezas_del_puzle Doce, de cuatro en cuatro; 0 es el hueco
+D 0x2B03 0x2B0F piezas_en_orden Como tienen que quedar
+D 0x2B0F 0x30F7 mano_que_coge_el_papel Siete dibujos de 48 lineas, con sus colores
+D 0x30F7 0x3237 mapa_borde_de_arriba -
+D 0x3237 0x32F7 mapa_borde_izquierdo -
+D 0x32F7 0x33B7 mapa_borde_derecho -
+D 0x33B7 0x34F7 mapa_borde_de_abajo -
+D 0x34F7 0x3D37 mano_con_la_pluma Con su mascara
+D 0x3D37 0x3EB7 reloj_de_arena -
+D 0x3EB7 0x3EE7 colores_del_reloj -
+D 0x3EE7 0x5F87 piezas_de_la_calle Cincuenta y ocho, de 32 por 32: 128 bytes de puntos y 16 de colores
+D 0x5F87 0x6587 trozos_del_mapa Doce, de 32 por 32; el primero es el hueco
+D 0x6587 0x676B resto_6587 Nadie lo lee
+D 0x676B 0x67D7 calle Tres pantallas de 36 piezas; se empieza por la ultima
+D 0x67D7 0x6C57 paseante Cuatro dibujos de 48 lineas, con su mascara
+D 0x6C57 0x7C17 salon Los puntos: el sillon, la chimenea y la ventana
+D 0x7C17 0x7E0F colores_del_salon -
+D 0x7E0F 0x7E90 resto_7E0F Nadie lo lee

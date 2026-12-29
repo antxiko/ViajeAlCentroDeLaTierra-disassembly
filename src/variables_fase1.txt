@@ -1,0 +1,48 @@
+1000 si se juega con la palanca
+1002 las teclas del juego
+100c la tecla de pausa
+1014 el rato que se espera
+11e7 el color, dentro del or
+1279 cuantas filas de colores, dentro del ld
+1856 la mano
+1857 la linea de la mano
+185a por donde van las fichas de lo guardado
+185c por donde van los puntos guardados
+185e cuantas figuras hay guardadas
+185f lo que hace el paseante
+1860 lo que le queda de hacerlo
+1861 por donde va el guion
+1863 si mira a la derecha
+1864 lo que anda en cada paso, y si hay mano
+1865 la columna del paseante
+1866 la linea del paseante
+1867 el paso del paseante, y si hay que pintar
+1868 el dibujo del paseante, y hacia donde no puede volver
+186a la mascara del borde, del reves
+186b el alto del rectangulo
+186c la mascara del borde
+186e el sitio de la figura
+1870 la columna en curso
+1871 la linea en curso
+1872 por donde va la calle
+1874 por donde va el dado
+1876 lo que falta para dar la vuelta al reloj
+1877 la cuenta de los granos
+1878 si ya ha soltado un grano
+1879 el lado que toca bajar
+187a por que fila de arena va
+187c la linea de la arena
+1941 la pila que habia
+1943 los pasos que quedan
+1a7d por que columna cae el grano
+1b97 cuanto se corre la mascara, dentro del jr
+1bd0 cuanto se corre el dibujo, dentro del jr
+2541 los granos que caen
+2577 el nivel de la arena
+29d7 la figura girada
+2af7 las piezas del puzle
+2b03 las piezas en orden
+7f00 la tabla de bytes girados
+8000 el bufer de puntos
+9180 el bufer de colores
+93b0 el dibujo guardado

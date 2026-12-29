@@ -1,0 +1,72 @@
+1000 si se juega con la palanca
+1002 las teclas del juego
+100c la tecla de pausa
+10e9 la pila guardada
+110f si ya estan puestos los colores
+1154 el registro 1 que se quiere
+115d el sonido pedido
+1249 lo que falta hasta la linea siguiente, dentro del ld
+1295 lo que falta hasta la linea siguiente, dentro del ld
+18cf donde esta la marca de Axel
+18d1 donde esta la marca de Lidenbrock
+18d3 donde esta la marca de Grauben
+18d5 la cuenta del parpadeo
+18e5 el numero de antes
+1918 lo que tiembla la ventana
+1919 por donde va el temblor
+191a la lista del temblor
+1a18 la letra pulsada
+2277 que pantalla se ve
+2278 las losetas de la pantalla
+2354 el que mandas
+2355 la espera tras una muerte
+2357 la ficha del que ha muerto
+2359 los tres exploradores
+235e el estado de Axel
+235f la energia de Axel
+2361 la ficha de Lidenbrock
+2366 el estado de Lidenbrock
+2367 la energia de Lidenbrock
+2369 la ficha de Grauben
+236a la pantalla de Grauben
+236e el estado de Grauben
+236f la energia de Grauben
+23af si algo no deja pasar
+2485 el mando que vale
+2486 cuanto lleva pulsado el disparo
+2487 lo que se corrige al andar
+24de la cuenta de la caida
+25be el estegosaurio que se mueve
+25c0 por donde va el coletazo
+25c1 si hay un coletazo en marcha
+27e0 los pterodactilos
+2b86 las panteras
+2ca8 la rutina que quita energia
+2e6b la cuenta del ataque
+2e6c lo que se corrige en su sitio
+2f44 lo que mira el tiranosaurio
+3007 los tiranosaurios
+3196 si se ha acabado
+3197 quien viene de la fase 2
+319a quien ha llegado
+319b quien ha llegado, el segundo
+319c quien ha llegado, el tercero
+a431 que voz es
+a432 el tempo
+a433 la copia de los registros del PSG
+a439 el periodo del ruido
+a43a la mezcla de los canales
+a43b la copia de los volumenes
+a43e las fichas de las voces
+a4c8 las cuentas del ruido
+a4d2 que envolventes se repiten
+a4d3 el ruido de base
+a4d4 lo que suma su envolvente
+a4d5 que voz lleva el ruido
+a4d6 por donde seguir en cada voz
+a4dc el transporte de cada voz
+a680 la linea de debajo del bufer
+a704 el bufer de puntos
+ade2 la clave escrita
+b700 la linea de encima, y la tabla de colores
+b800 la tabla de bytes girados

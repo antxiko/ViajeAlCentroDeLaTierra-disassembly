@@ -1,0 +1,102 @@
+1000 si se juega con la palanca
+1002 las teclas del juego
+100c la tecla de pausa
+1250 si hay que repintar la sala
+1452 cuantas columnas, dentro del ld
+1495 cuantas columnas, dentro del ld
+1591 el efecto pedido
+1594 si acaba de haber un cuadro
+1785 si hay arana en la sala
+1b38 lo que queda en la botella
+1b39 cuantas figuras hay guardadas
+1b3a cuantos geiseres hay
+1b3b cuantos sitios donde beber hay
+1b3c cuantos tramos de lava hay
+1b40 las marcas de la sala
+1b43 el ancho de la figura que se gira
+1b44 el dibujo de la arana
+1b45 hacia donde mira la arana
+1c3c la mascara del borde
+1c3d la mascara del borde, del reves
+1c3e lo que falta para pasar a otro
+1c3f si se ha saltado
+1c40 que sala es
+1c43 la ficha de la arana de esta sala
+1c45 donde estan las cascadas de esta sala
+1c47 por donde van las fichas de lo guardado
+1c49 por donde va lo guardado
+1c4b las piezas grandes de la sala
+1c4d donde beber en esta sala
+1c4f el suelo que cede de esta sala
+1c51 si sigue pulsado el disparo
+1c52 por donde va el dado
+1ca4 las balas
+1d0d las nubes
+1d61 los suelos que ceden
+1de6 los tres exploradores
+1de9 la fila de la sala de Lidenbrock
+1df3 la ficha de Axel
+1e00 la ficha de Grauben
+1ed3 los murcielagos
+1fd1 el mando leido
+1fd2 el que mandas
+1fd3 el sitio de antes
+1fd5 el dibujo de antes
+1fd9 las posturas que tocan
+1fdb si hay luz
+1fdc el sitio de la figura
+1fe0 la columna de la sala
+1fe1 la fila de la sala
+2014 por donde va el salto de Lidenbrock
+2016 por donde va el salto de Axel
+2018 por donde va el salto de Grauben
+20c0 la pila que habia
+21a0 quien ha salido
+21a1 quien ya no juega
+2365 las marcas de cada casilla
+2426 cuanto se corre la mascara, dentro del jr
+245f cuanto se corre el dibujo, dentro del jr
+24e7 cuanto se corre la figura, dentro del jr
+26c4 la cuenta del parpadeo
+29c4 si el dibujo ya esta puesto
+2be8 si no puede disparar
+2f59 la rutina que quita energia
+3044 los disparos que aguanta la arana
+30f9 la cuenta de la arana
+343f lo que asoma la serpiente
+3453 si se mueve a Grauben
+3862 la barra que se pinta
+3865 la rutina que cansa
+38c7 si sigue pulsada la M
+3a0b si sigue pulsada la N
+3b52 por donde va la serpiente
+3b53 por donde va, byte alto
+4483 que voz es
+4484 el tempo
+4485 la copia de los registros del PSG
+448b el periodo del ruido
+448c la mezcla de los canales
+448d la copia de los volumenes
+4490 las fichas de las voces
+451a las cuentas del ruido
+4524 que envolventes se repiten
+4525 el ruido de base
+4526 lo que suma su envolvente
+4527 que voz lleva el ruido
+4528 por donde seguir en cada voz
+452e el transporte de cada voz
+9d9c la ficha de la arana
+9d9e la columna de la arana
+9da0 las marcas de la arana
+9da2 lo que le queda de andar
+9da5 donde se gira la figura
+a076 los geiseres
+a07e la lava
+a084 las fichas de lo guardado
+a0e8 lo guardado
+a4d0 el bufer de puntos
+ae17 la clave escrita
+af61 la letra pulsada
+b4d0 el bufer de colores
+b700 la tabla de bytes girados
+b800 los colores del Spectrum en el MSX

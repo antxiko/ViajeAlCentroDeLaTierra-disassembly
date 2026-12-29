@@ -1,0 +1,11 @@
+# Viaje al Centro de la Tierra, cargador: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0xDC60 carga_y_salta La presentacion, la pantalla y el menu
+L 0xDCA5 lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX; si falla, se para para siempre
+L 0xDD5F ram_0_de_antes Con las ranuras que habia; nadie la llama
+L 0xDD64 ram_1_de_antes Nadie la llama
+L 0xDD69 ram_2_de_antes Nadie la llama
+L 0xDD6E ram_en_la_pagina_0 La que encontro ranuras.asm
+L 0xDD73 ram_en_la_pagina_1 La que encontro ranuras.asm
+L 0xDD78 ram_en_la_pagina_2 La que encontro ranuras.asm
+L 0xDD8D cambia_de_ranura La secundaria y la primaria, solo los bits de esa pagina
+D 0xDDA5 0xDDA6 suelto_DDA5 Un byte que nadie usa

@@ -1,0 +1,145 @@
+# Viaje al Centro de la Tierra, base: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x1060 empieza -
+L 0x1063 pide_la_fase Dice que pongas la cinta y se muda a 0xFF00 para leer encima de si mismo
+L 0x1085 lee_la_fase Se ejecuta en 0xFF00: el numero, y dos o tres bloques en 0x1060
+L 0x111E linea_siguiente_en_la_vram Al acabar una casilla pasa a la de al lado
+L 0x112C casilla_a_vram De B y C a HL
+L 0x1145 ensenia_un_dibujo E lineas de D casillas, de la memoria a la VRAM
+L 0x11B9 una_del_mando De cinco
+L 0x11DA mira_una_tecla Z si esta pulsada
+L 0x1212 espera_una_tecla Cualquiera
+L 0x1218 espera_a_que_sueltes Todas
+L 0x122D hay_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x1422 pantalla_de_un_color Borra los puntos y pone el color A
+L 0x1439 borra_los_letreros La mitad de abajo
+L 0x1554 una_letra Sus ocho puntos y su color
+L 0x1589 escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x15B7 escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x15D5 colores_de_un_dibujo Los del Spectrum, pasados a los del MSX
+L 0x15FC prepara_la_pantalla Registros, puntos, colores y casillas
+L 0x160D pon_los_registros Los ocho del VDP
+L 0x1628 borra_los_puntos A cero
+L 0x165E enciende_la_pantalla Registro 1
+L 0x1669 llena_la_vram BC bytes de A, desde HL
+L 0x1679 un_byte_a_la_vram -
+L 0x1683 a_la_vram BC bytes de DE en HL
+L 0x1689 sigue_subiendo -
+L 0x16A6 apunta_para_escribir HL, la direccion de la VRAM
+L 0x16C0 color_del_msx Con la tabla de 0x1700
+L 0x1780 pon_la_interrupcion Un jp a la nuestra en 0x0038
+L 0x1792 interrupcion_del_menu La musica, 50 veces por segundo
+L 0x17CD menu Titulo y creditos, y luego las opciones
+L 0x180D ensenia_las_opciones Hasta que pasa el tiempo o se pulsa algo
+L 0x1865 escribe_las_opciones Con el mando y la fase que haya puestos
+L 0x189C empieza_la_fase Apunta cual, y cuanto mide su ultimo bloque
+L 0x43D8 muda_el_lector_de_cinta A 0x0562, donde nadie lo pisa
+L 0x44B8 opcion_de_redefinir Y deja puesto el teclado
+L 0x44C1 lee_las_opciones E, un bit por tecla
+L 0x44DF redefine_las_teclas Pausa no: fuego, arriba, abajo, izquierda y derecha
+L 0x45E1 escribe_el_nombre Las teclas que no son una letra
+L 0x4714 prepara_las_teclas Ninguna usada aun
+L 0x4725 pide_una_tecla Que no este ya usada
+L 0x472B busca_tecla_pulsada Recorre las nueve filas del teclado
+L 0x4743 apunta_la_tecla Su fila y su bit
+L 0x47B1 arranca_la_musica Si no suena ya
+L 0x47DD toca_en_una_voz_libre La que se pida, o la primera que este callada
+L 0x4809 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x4828 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x4836 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x4855 lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x4864 es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x4877 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x488F deja_la_partitura Guarda por donde va y pone la duracion
+L 0x48A1 sigue_la_nota Un cuadro menos de esta nota
+L 0x48B6 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x48F7 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x495A saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x498C envolvente_del_ruido Mueve el periodo del ruido
+L 0x49D6 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x49EE arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x4A06 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x4A22 orden_volumen El byte que sigue es el volumen
+L 0x4A2B orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x4A40 orden_mezcla Tono, ruido o los dos
+L 0x4A4B orden_fin Calla la voz
+L 0x4A70 orden_tempo Saca el tempo de una division
+L 0x4A8A orden_ruido Fija el periodo del ruido
+L 0x4A9E orden_silencio Espera sin tocar
+L 0x4AA2 orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0x4AB1 orden_ligadura Suma varias duraciones
+L 0x4AD4 orden_dan_vueltas Marca que envolventes se repiten
+L 0x4AE8 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x4B31 orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x4B6B mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x4B88 orden_frase Salta a una frase y guarda por donde iba
+L 0x4BA4 orden_fin_de_frase Vuelve a donde estaba
+L 0x4BB5 orden_transporte Sube o baja las notas de esta voz
+L 0x4BBF transporte_de_la_voz HL, donde se guarda
+L 0x4BCA multiplica HL = A por DE
+L 0x4BDF divide BC entre DE
+L 0x4BF9 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0x4C06 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0x507E calla_las_tres_voces Las tres, a una partitura vacia
+L 0x1632 llena_los_colores Con el valor B
+L 0x1645 casillas_en_orden Por columnas dentro de cada tercio
+C 0x114c las lineas, por dos
+C 0x114d por cuatro
+C 0x114e ocho rayas por linea de texto
+C 0x1797 no era la del chip de video
+C 0x4912 el tono sube
+C 0x4b74 ya esta en la voz que toca
+C 0x4bfa dos bytes por palabra
+C 0x114c las lineas, por dos
+C 0x114d por cuatro
+C 0x114e ocho rayas por linea de texto
+C 0x1797 no era la del chip de video
+C 0x4912 el tono sube
+C 0x4b74 ya esta en la voz que toca
+C 0x4bfa dos bytes por palabra
+D 0x1000 0x1001 si_se_juega_con_la_palanca -
+D 0x1001 0x1002 fase_elegida 0, 1 o 2
+D 0x1002 0x100E teclas_del_juego Fila y bit de fuego, arriba, abajo, izquierda, derecha y pausa; las leen las tres fases
+D 0x100E 0x1060 relleno_100E Queda libre entre las teclas y el programa
+D 0x10E1 0x111E textos_de_poner_la_cinta -
+D 0x116B 0x11B9 trozo_116B Un trozo de programa que nadie ejecuta
+D 0x11E5 0x1212 trozo_11E5 Un trozo de programa que nadie ejecuta
+D 0x121E 0x122D trozo_121E Un trozo de programa que nadie ejecuta
+D 0x1242 0x1372 letras De la A a la Z, y las cifras, ocho bytes cada una
+D 0x1372 0x1422 resto_1372 Nadie lo lee
+D 0x144B 0x1554 letreros_en_blanco Para borrar
+D 0x1620 0x1628 valores_del_vdp Del 7 al 0
+D 0x1695 0x16A6 trozo_1695 Un trozo de programa que nadie ejecuta
+D 0x16B3 0x16C0 trozo_16B3 Un trozo de programa que nadie ejecuta
+D 0x16C9 0x1700 relleno_16C9 Relleno entre rutinas
+D 0x1700 0x1780 colores_del_spectrum El byte de color del MSX para cada uno de los 128
+D 0x17C5 0x17C6 registro_1 -
+D 0x17C6 0x17CD suelto_17C6 7 bytes que nadie usa
+D 0x1863 0x1865 cuenta_del_menu Lo que falta para volver a los creditos
+D 0x18C0 0x18C6 largos_de_las_fases Lo que mide el ultimo bloque de cada una
+D 0x18C6 0x1919 creditos -
+D 0x1919 0x19B9 opciones -
+D 0x19B9 0x1A19 mandos_posibles TECLADO y JOYSTICK, y cuatro que no se ofrecen: UN JUGADOR a CUATRO JUGADORES
+D 0x1A19 0x1A37 nombres_de_las_fases -
+D 0x1A37 0x1B08 textos_de_otro_juego PERFIL DE CARRERA y REBOBINA LA CINTA POR LA CARA B: aqui nadie los escribe
+D 0x1B08 0x2108 titulo Doce filas de dieciseis casillas
+D 0x2108 0x21C8 colores_del_titulo Como los del Spectrum
+D 0x21C8 0x43D8 resto_21C8 Trozos de programa y de dibujos que nadie lee
+D 0x43E4 0x44B8 lector_de_cinta Se copia a 0x0562: la LD-BYTES del Spectrum con los puertos del MSX
+D 0x44D4 0x44DE teclas_del_menu Fila y bit: 1, 2, 3, 4 y 0
+D 0x44DE 0x44DF tope_de_las_teclas -
+D 0x45F6 0x464A textos_de_redefinir PAUSA, FUEGO, ARRIBA, ABAJO, IZQUIERDA y DERECHA, y las teclas con nombre
+D 0x464A 0x4714 nombres_de_teclas Las que no tienen letra
+D 0x4766 0x47AE letras_del_teclado La letra de cada tecla; el bit 7 dice que ya esta usada
+D 0x47AE 0x47B1 tecla_que_se_pide Donde se guarda, y cual ha sido
+D 0x47DC 0x47DD si_ya_suena -
+D 0x4C1B 0x4CDB periodos El periodo del PSG para cada nota, 96
+D 0x4CDB 0x4CF9 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x4CF9 0x4D9E estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG y las tres fichas de 46 bytes
+D 0x4D9E 0x4DA7 vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0x4DA7 0x4E10 instrumentos Siete, de quince bytes
+D 0x4E10 0x4E1C instrumentos_de_ruido Dos, de seis bytes
+D 0x4E1C 0x4FD5 frases_de_la_musica Donde empieza cada una, y sus notas
+D 0x4FD5 0x500C musica_voz_1 La partitura, primera voz
+D 0x500C 0x5043 musica_voz_2 La partitura, segunda voz
+D 0x5043 0x507E musica_voz_3 La partitura, tercera voz
+D 0x509C 0x50DC resto_509C Nadie lo lee

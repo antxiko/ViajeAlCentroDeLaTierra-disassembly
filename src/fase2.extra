@@ -1,0 +1,13 @@
+C 0x153b no era la del chip de video
+C 0x277e ocho puntos por byte
+C 0x2ff4 el azar: 0 o 2, por dos
+C 0x2ff5 por cuatro
+C 0x2ff6 0 o 16
+C 0x3440 aqui iba un ld a,(0x3453): detras sigue lo que ponia la botella a tope
+C 0x409c el tono sube
+C 0x42fe ya esta en la voz que toca
+C 0x4384 dos bytes por palabra
+C 0x2b8b es Grauben: ella no dispara
+C 0xae48 un ret al principio de la que quita energia
+C 0xae4b y otro en la que cansa: ya no hay manera de perderla
+C 0xae4e con acarreo: la clave vale

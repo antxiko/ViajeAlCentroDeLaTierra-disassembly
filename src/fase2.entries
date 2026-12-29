@@ -1,0 +1,20 @@
+0x1060  # jp del menu, al acabar de leer la fase
+0x1536  # interrupcion, en 0x38
+0x2427  # el jr de 0x2425 salta aqui, mas o menos adentro segun lo que haya que correr
+0x2460  # el jr de 0x245E salta aqui, igual
+0x24E8  # el jr de 0x24E6 salta aqui, mas o menos adentro segun lo que haya que correr
+0x41AC  # orden 80 de la musica, tabla en 0x4465
+0x41B5  # orden 83 de la musica, tabla en 0x4465
+0x41CA  # orden 81 de la musica, tabla en 0x4465
+0x41D5  # orden 8B de la musica, tabla en 0x4465
+0x41FA  # orden 85 de la musica, tabla en 0x4465
+0x4214  # orden 88 de la musica, tabla en 0x4465
+0x4228  # orden 84 de la musica, tabla en 0x4465
+0x422C  # orden 82 de la musica, tabla en 0x4465
+0x423B  # orden 86 de la musica, tabla en 0x4465
+0x425E  # orden 8A de la musica, tabla en 0x4465
+0x4272  # orden 87 de la musica, tabla en 0x4465
+0x42BB  # orden 89 de la musica, tabla en 0x4465
+0x4312  # orden 8C de la musica, tabla en 0x4465
+0x432E  # orden 8D de la musica, tabla en 0x4465
+0x433F  # orden 8E de la musica, tabla en 0x4465

@@ -1,0 +1,17 @@
+0x1060  # jp del menu, al acabar de leer la fase
+0x1121  # interrupcion, en 0x38
+0xA15A  # orden 80 de la musica, tabla en 0xA413
+0xA163  # orden 83 de la musica, tabla en 0xA413
+0xA178  # orden 81 de la musica, tabla en 0xA413
+0xA183  # orden 8B de la musica, tabla en 0xA413
+0xA1A8  # orden 85 de la musica, tabla en 0xA413
+0xA1C2  # orden 88 de la musica, tabla en 0xA413
+0xA1D6  # orden 84 de la musica, tabla en 0xA413
+0xA1DA  # orden 82 de la musica, tabla en 0xA413
+0xA1E9  # orden 86 de la musica, tabla en 0xA413
+0xA20C  # orden 8A de la musica, tabla en 0xA413
+0xA220  # orden 87 de la musica, tabla en 0xA413
+0xA269  # orden 89 de la musica, tabla en 0xA413
+0xA2C0  # orden 8C de la musica, tabla en 0xA413
+0xA2DC  # orden 8D de la musica, tabla en 0xA413
+0xA2ED  # orden 8E de la musica, tabla en 0xA413
